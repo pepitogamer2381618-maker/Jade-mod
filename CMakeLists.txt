@@ -11,6 +11,12 @@ endif()
 
 include("$ENV{GEODE_SDK}/cmake/GeodeFile.cmake")
 
+# GeodeFile.cmake expects this variable, but the mod build action does not
+# always expose it to the parent project. Keep it aligned with mod.json.
+if (NOT DEFINED GEODE_VERSION_FULL OR GEODE_VERSION_FULL STREQUAL "")
+    set(GEODE_VERSION_FULL "5.11.2")
+endif()
+
 # GeodeFile.cmake reads this value to select gd.android or gd.win
 # from mod.json. Set it explicitly for each CI target.
 if (GEODE_TARGET_PLATFORM STREQUAL "Android64" OR GEODE_TARGET_PLATFORM STREQUAL "Android32")
