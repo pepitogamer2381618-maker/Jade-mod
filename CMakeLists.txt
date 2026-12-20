@@ -9,7 +9,20 @@ if (NOT DEFINED ENV{GEODE_SDK})
     message(FATAL_ERROR "GEODE_SDK is not set. Build this project with the Geode SDK.")
 endif()
 
-include($ENV{GEODE_SDK}/cmake/GeodeFile.cmake)
+include("$ENV{GEODE_SDK}/cmake/GeodeFile.cmake")
+
+# GeodeFile.cmake reads this value to select gd.android or gd.win
+# from mod.json. Set it explicitly for each CI target.
+if (GEODE_TARGET_PLATFORM STREQUAL "Android64" OR GEODE_TARGET_PLATFORM STREQUAL "Android32")
+    set(GEODE_TARGET_PLATFORM_JSON "android")
+elseif (GEODE_TARGET_PLATFORM STREQUAL "Win64")
+    set(GEODE_TARGET_PLATFORM_JSON "win")
+else()
+    message(FATAL_ERROR "Unsupported GEODE_TARGET_PLATFORM: ${GEODE_TARGET_PLATFORM}")
+endif()
+
+message(STATUS "Jade target platform: ${GEODE_TARGET_PLATFORM}")
+message(STATUS "Jade mod.json platform key: ${GEODE_TARGET_PLATFORM_JSON}")
 
 add_library(${PROJECT_NAME} SHARED
     src/main.cpp
