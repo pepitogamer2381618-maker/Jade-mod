@@ -12,13 +12,15 @@ on:
 jobs:
   build:
     name: Build ${{ matrix.target }}
-    runs-on: ubuntu-22.04
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        target:
-          - Android64
-          - Win64
+        include:
+          - target: Android64
+            os: ubuntu-22.04
+          - target: Win64
+            os: windows-latest
 
     steps:
       - name: Checkout
