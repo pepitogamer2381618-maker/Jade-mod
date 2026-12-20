@@ -18,7 +18,7 @@ jobs:
       matrix:
         target:
           - Android64
-          - Windows
+          - Win64
 
     steps:
       - name: Checkout
@@ -28,10 +28,4 @@ jobs:
         uses: geode-sdk/build-geode-mod@main
         with:
           target: ${{ matrix.target }}
-
-      - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: Jade-${{ matrix.target }}
-          path: "*.geode"
-          if-no-files-found: error
+          combine: true
