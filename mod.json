@@ -1,0 +1,13 @@
+{
+    "geode": "5.11.2",
+    "gd": {
+        "win": "2.2081",
+        "android": "2.2081"
+    },
+    "id": "pepitogamer.jade2081",
+    "name": "Jade 2.2081 (compatibility base)",
+    "version": "v0.1.0",
+    "developer": "pepitogamer2381618-maker",
+    "description": "Experimental Geode 5.11.2 compatibility base for the Jade 2.2081 port. This is not the original Jade implementation.",
+    "early-load": false
+}
