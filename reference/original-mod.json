@@ -1,0 +1,45 @@
+{
+  "geode": "6.0.0",
+  "gd": {
+    "win": "2.2091",
+    "mac": "2.2091",
+    "android": "2.2091",
+    "ios": "2.2091"
+  },
+  "id": "jade.installer",
+  "name": "Jade Installer",
+  "version": "v1.2.2",
+  "developer": "Jade",
+  "description": "Install Geometry Dash mods from jademod.org.",
+  "resources": {
+    "sprites": [
+      "resources/*.png"
+    ]
+  },
+  "settings": {
+    "site": {
+      "type": "string",
+      "name": "Site",
+      "description": "Where mods and accounts come from.",
+      "default": "https://jademod.org"
+    },
+    "stream-mode": {
+      "type": "bool",
+      "name": "Stream mode",
+      "description": "Hides your account name and email.",
+      "default": false
+    },
+    "auto-update": {
+      "type": "bool",
+      "name": "Automatic updates",
+      "description": "Automatically update Jade Installer from jademod.org. Restart Geometry Dash to apply an update. On iOS, finish the import in Geode Launcher.",
+      "default": true,
+      "platforms": [
+        "win",
+        "mac",
+        "android",
+        "ios"
+      ]
+    }
+  }
+}
